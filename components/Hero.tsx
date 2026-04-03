@@ -94,7 +94,7 @@ export default function Hero() {
           </div>
 
           {/* Heading */}
-          <div className="flex flex-col pt-15 gap-6">
+          <div className="flex flex-col lg:pt-15 md:pt-15 sm:pt-10  gap-6">
             <motion.h1
               variants={fadeUpVars}
               className="text-[70px] md:text-[150px] lg:text-[130px] leading-[0.85] font-extralight tracking-wide text-zinc-800 font-(family-name:--font-outfit)"
@@ -132,7 +132,7 @@ export default function Hero() {
       </div>
 
       {/* Right Image Area */}
-      <div className="relative mt-12 lg:mt-0 lg:absolute lg:inset-y-0 lg:right-0 w-full h-[50vh] md:h-[60vh] lg:h-full lg:w-[55%] z-0 lg:z-10 pointer-events-none">
+      <div className="relative mt-0 lg:absolute lg:inset-y-0 lg:right-0 w-full h-[50vh] md:h-[60vh] lg:h-full lg:w-[55%] z-0 lg:z-10 pointer-events-none">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -158,7 +158,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.9, y: -10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ delay: 0.7, type: "spring", bounce: 0.4 }}
-        className="absolute top-5 md:top-24 right-8 md:right-12 z-40 flex flex-col items-end gap-3 group"
+        className="absolute top-24 right-8 md:right-12 z-40 flex flex-col items-end gap-3 group"
       >
         <Link
           href="https://quorvia-labs.vercel.app/"
