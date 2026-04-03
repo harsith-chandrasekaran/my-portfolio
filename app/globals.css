@@ -24,3 +24,18 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html.invert-theme {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.invert-theme img,
+html.invert-theme video,
+html.invert-theme [data-no-invert="true"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.invert-theme [data-no-invert="true"] img,
+html.invert-theme [data-no-invert="true"] video {
+  filter: none;
+}
