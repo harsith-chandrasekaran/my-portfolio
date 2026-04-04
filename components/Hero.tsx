@@ -3,8 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
-import { motion, useScroll, useTransform, Variants } from "framer-motion";
-import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  Variants,
+  AnimatePresence,
+} from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -16,6 +22,17 @@ export default function Hero() {
   });
 
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    // Toggle tooltip every 2 seconds
+    const interval = setInterval(() => {
+      setShowTooltip((prev) => !prev);
+    }, 6000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // Custom animation variants
   const containerVars: Variants = {
@@ -158,7 +175,7 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.9, y: -10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ delay: 0.7, type: "spring", bounce: 0.4 }}
-        className="absolute top-24 right-8 md:right-12 z-40 flex flex-col items-end gap-3 group"
+        className="fixed bottom-6 right-6 md:absolute md:bottom-auto md:top-24 md:right-12 z-50 md:z-40 flex flex-col items-end gap-3 group"
       >
         <Link
           href="https://quorvia-labs.vercel.app/"
@@ -183,14 +200,19 @@ export default function Hero() {
         </Link>
 
         {/* Cloud tooltip */}
-        <motion.div
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute w-30 h-auto top-full mt-2 mr-5 right-0 bg-zinc-900 text-white text-xs py-2.5 px-4 font-medium whitespace-normal shadow-2xl rounded-2xl rounded-tr-sm pointer-events-none origin-top-right border border-zinc-800"
-        >
-          Click to know more about Quorvia Labs
-        </motion.div>
+        <AnimatePresence>
+          {showTooltip && (
+            <motion.div
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 5 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute w-30 h-auto bottom-full mb-2 md:bottom-auto md:top-full md:mt-2 mr-5 right-0 bg-zinc-900 text-white text-xs py-2.5 px-4 font-medium whitespace-normal shadow-2xl rounded-2xl rounded-br-sm md:rounded-br-2xl md:rounded-tr-sm pointer-events-none origin-bottom-right md:origin-top-right border border-zinc-800"
+            >
+              Click to know more about Quorvia Labs
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.div>
     </section>
   );
