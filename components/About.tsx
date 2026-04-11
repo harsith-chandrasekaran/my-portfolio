@@ -62,7 +62,7 @@ export default function About() {
             <div className="flex flex-col gap-1">
               <span className="text-3xl font-light text-white">Based</span>
               <span className="text-lg uppercase tracking-widest text-zinc-500">
-                India 🇮🇳
+                India
               </span>
             </div>
           </div>
