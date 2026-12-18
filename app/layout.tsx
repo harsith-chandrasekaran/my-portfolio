@@ -14,8 +14,12 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Harsith | Portfolio",
-  description: "My Portfolio",
+  title: {
+    default: "Harsith Chandrasekaran | Data Science, AI & ML Portfolio",
+    template: "%s | Harsith Chandrasekaran",
+  },
+  description:
+    "Final-year B.Tech CSE (Data Science & AI) student, aspiring Data Scientist, AI/ML builder, and Co-Founder & Head Consultant at Nexora Dev Studio.",
 };
 
 export default function RootLayout({
@@ -26,9 +30,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} h-full antialiased font-sans bg-[#f7f7f7]`}
+      className={`${inter.variable} ${outfit.variable} h-full antialiased font-sans bg-[#e9e9e9]`}
     >
-      <body className="min-h-full flex flex-col text-zinc-900 bg-[#f7f7f7]">
+      <body className="min-h-full flex flex-col text-zinc-900 bg-[#e9e9e9]">
         <SmoothScrolling>{children}</SmoothScrolling>
       </body>
     </html>
