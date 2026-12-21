@@ -14,9 +14,9 @@ interface NavItem {
 
 const navLinks: NavItem[] = [
   { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Projects", href: "/#projects", sectionId: "projects" },
   { label: "Experience", href: "/#experience", sectionId: "experience" },
-  { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Resume", href: "/resume" },
 ];
 
@@ -90,13 +90,12 @@ export default function Navbar() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 w-full z-50 pointer-events-auto print:hidden transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-          isMenuOpen
+        className={`fixed top-0 left-0 right-0 w-full z-50 pointer-events-auto print:hidden transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${isMenuOpen
             ? "bg-transparent text-white border-b border-transparent"
             : isScrolled
               ? "bg-[#e9e9e9]/75 backdrop-blur-md backdrop-saturate-150 text-zinc-900 border-b border-zinc-900/10 shadow-[0_4px_30px_rgba(0,0,0,0.04)]"
               : "bg-transparent text-zinc-900 border-b border-transparent"
-        }`}
+          }`}
       >
         <div className="flex items-center justify-between relative z-50 w-full px-8 py-6 md:px-12">
           {/* Logo & Desktop Nav */}
@@ -119,9 +118,8 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link)}
-                      className={`relative overflow-hidden group inline-block ${
-                        isActive ? "underline underline-offset-4" : ""
-                      }`}
+                      className={`relative overflow-hidden group inline-block ${isActive ? "underline underline-offset-4" : ""
+                        }`}
                     >
                       <span className="inline-block transition-transform duration-300 ease-out group-hover:-translate-y-full">
                         {link.label}

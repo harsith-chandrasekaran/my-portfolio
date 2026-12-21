@@ -12,9 +12,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
+      <Skills />
       <ProjectsSection />
       <ExperienceSection />
-      <Skills />
       <Contact />
     </main>
   );

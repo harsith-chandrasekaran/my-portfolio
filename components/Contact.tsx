@@ -53,9 +53,9 @@ const TwitterIcon = ({ className }: { className?: string }) => (
 
 const footerSections = [
   { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
   { label: "Projects", id: "projects" },
   { label: "Experience", id: "experience" },
-  { label: "Skills", id: "skills" },
 ];
 
 export default function Contact() {
@@ -72,124 +72,118 @@ export default function Contact() {
   };
 
   return (
-    <section
+    <footer
       id="contact"
-      className="py-32 px-8 md:px-12 bg-zinc-950 text-white flex flex-col items-center justify-center relative overflow-hidden print:hidden"
+      className="scroll-mt-24 pt-12 pb-10 px-4 sm:px-8 md:px-12 bg-[#e9e9e9] text-zinc-900 print:hidden"
     >
-      {/* Background accents */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-zinc-800 to-transparent"></div>
-
-      <div className="max-w-5xl mx-auto w-full flex flex-col items-center text-center gap-16 z-10">
+      <div className="max-w-7xl mx-auto flex flex-col gap-10">
+        {/* Closing White Sheet */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-6 text-center"
+          className="rounded-[2rem] md:rounded-[2.75rem] bg-white/90 border border-zinc-300/80 shadow-[0_8px_40px_rgba(0,0,0,0.03)] px-8 py-16 md:px-16 md:py-24 flex flex-col items-center text-center gap-12"
         >
-          <span className="uppercase tracking-widest text-zinc-500 text-sm font-medium">
-            What&apos;s Next?
-          </span>
-          <h2 className="text-6xl md:text-8xl lg:text-[100px] font-light tracking-tighter leading-none mb-4">
-            Let&apos;s connect.
-          </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl font-light">
-            Open to Data Science, AI &amp; ML opportunities, technical
-            collaborations, or custom web platform consulting via Nexora Dev
-            Studio.
-          </p>
+          <div className="flex flex-col items-center gap-5">
+            <div className="inline-flex items-center gap-2.5">
+              <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-zinc-900 text-white tracking-wider">
+                05
+              </span>
+              <span className="text-xs uppercase tracking-[0.22em] text-zinc-500">
+                What&apos;s Next?
+              </span>
+            </div>
+
+            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-light tracking-tighter leading-none text-zinc-900 font-(family-name:--font-outfit)">
+              Let&apos;s connect.
+            </h2>
+
+            <p className="text-base md:text-xl text-zinc-600 max-w-2xl font-light">
+              Open to Data Science, AI &amp; ML opportunities, technical
+              collaborations, or custom web platform consulting via Nexora Dev
+              Studio.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center gap-8">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href={`mailto:${profile.email}`}
+                className="group relative inline-flex items-center justify-center gap-3 bg-zinc-900 text-white px-9 py-4 rounded-full text-lg font-medium overflow-hidden transition-transform hover:scale-105 active:scale-95"
+              >
+                <span className="relative z-10">Say Hello</span>
+                <div className="relative z-10 w-5 h-5 overflow-hidden flex items-center justify-center">
+                  <ArrowUpRight className="w-4 h-4 absolute transition-transform duration-300 group-hover:translate-x-full group-hover:-translate-y-full" />
+                  <ArrowUpRight className="w-4 h-4 absolute -translate-x-full translate-y-full transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
+                </div>
+                <div className="absolute inset-0 bg-zinc-800 transform scale-x-0 origin-left transition-transform group-hover:scale-x-100 ease-out duration-300" />
+              </Link>
+
+              <Link
+                href="/resume"
+                className="inline-flex items-center justify-center gap-2 border border-zinc-300 bg-[#e9e9e9]/50 text-zinc-900 px-8 py-4 rounded-full text-base font-light hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-colors"
+              >
+                <span>View Resume</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-600">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 hover:text-zinc-900 transition-colors"
+              >
+                <Mail className="w-4 h-4 text-zinc-500" />
+                <span>{profile.email}</span>
+              </a>
+              <a
+                href={profile.phoneHref}
+                className="inline-flex items-center gap-2 hover:text-zinc-900 transition-colors"
+              >
+                <Phone className="w-4 h-4 text-zinc-500" />
+                <span>{profile.phone}</span>
+              </a>
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-zinc-500" />
+                <span>{profile.location}</span>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Link
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-full border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300 group"
+                aria-label="GitHub"
+              >
+                <GithubIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+              </Link>
+              <Link
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-full border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300 group"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+              </Link>
+              <Link
+                href={profile.twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-full border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-900 hover:text-white hover:border-zinc-900 transition-all duration-300 group"
+                aria-label="Twitter"
+              >
+                <TwitterIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+              </Link>
+            </div>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-8"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href={`mailto:${profile.email}`}
-              className="group relative inline-flex items-center justify-center gap-3 bg-white text-zinc-950 px-10 py-5 rounded-full text-xl font-medium overflow-hidden transition-transform hover:scale-105 active:scale-95"
-            >
-              <span className="relative z-10">Say Hello</span>
-              <div className="relative z-10 w-6 h-6 overflow-hidden flex items-center justify-center">
-                <ArrowUpRight className="w-5 h-5 absolute transition-transform duration-300 group-hover:translate-x-full group-hover:-translate-y-full" />
-                <ArrowUpRight className="w-5 h-5 absolute -translate-x-full translate-y-full transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
-              </div>
-              <div className="absolute inset-0 bg-zinc-200 transform scale-x-0 origin-left transition-transform group-hover:scale-x-100 ease-out duration-300"></div>
-            </Link>
-
-            <Link
-              href="/resume"
-              className="inline-flex items-center justify-center gap-2 border border-zinc-700 text-zinc-200 px-8 py-5 rounded-full text-lg font-light hover:bg-zinc-900 hover:border-zinc-500 transition-colors"
-            >
-              <span>View Resume</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          {/* Direct contact details */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400">
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex items-center gap-2 hover:text-white transition-colors"
-            >
-              <Mail className="w-4 h-4 text-zinc-500" />
-              <span>{profile.email}</span>
-            </a>
-            <a
-              href={profile.phoneHref}
-              className="inline-flex items-center gap-2 hover:text-white transition-colors"
-            >
-              <Phone className="w-4 h-4 text-zinc-500" />
-              <span>{profile.phone}</span>
-            </a>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-zinc-500" />
-              <span>{profile.location}</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <Link
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-full border border-zinc-800 bg-zinc-950 text-white hover:bg-white hover:text-zinc-950 transition-all duration-300 group"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-            </Link>
-            <Link
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-full border border-zinc-800 bg-zinc-950 text-white hover:bg-white hover:text-zinc-950 transition-all duration-300 group"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-            </Link>
-            <Link
-              href={profile.twitterUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded-full border border-zinc-800 bg-zinc-950 text-white hover:bg-white hover:text-zinc-950 transition-all duration-300 group"
-              aria-label="Twitter"
-            >
-              <TwitterIcon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-            </Link>
-          </div>
-        </motion.div>
-
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-8 w-full flex flex-col sm:flex-row justify-between items-center gap-4 py-8 border-t border-zinc-900 text-sm text-zinc-500"
-        >
+        {/* Minimal Footer Strip on #e9e9e9 */}
+        <div className="px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs md:text-sm text-zinc-500">
           <p>
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>
@@ -199,20 +193,20 @@ export default function Contact() {
                 key={item.id}
                 href={`/#${item.id}`}
                 onClick={(e) => handleSectionScroll(e, item.id)}
-                className="hover:text-zinc-300 transition-colors"
+                className="hover:text-zinc-900 transition-colors"
               >
                 {item.label}
               </Link>
             ))}
             <Link
               href="/resume"
-              className="hover:text-zinc-300 transition-colors"
+              className="hover:text-zinc-900 transition-colors"
             >
               Resume
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </footer>
   );
 }

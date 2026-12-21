@@ -110,7 +110,7 @@ export const projects: ProjectItem[] = [
       "XGBoost",
       "VADER",
     ],
-    githubUrl: "https://github.com/harsith-chandrasekaran",
+    githubUrl: "https://github.com/harsith-chandrasekaran/pricesense",
   },
   {
     slug: "moodmuse",
@@ -145,7 +145,7 @@ export const projects: ProjectItem[] = [
       "YouTube Data API v3",
       "HTML/CSS/JS",
     ],
-    githubUrl: "https://github.com/harsith-chandrasekaran",
+    githubUrl: "https://github.com/harsith-chandrasekaran/moodmuse",
   },
   {
     slug: "iot-gesture-recognition",
